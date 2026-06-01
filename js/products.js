@@ -1,0 +1,222 @@
+window.ATELIER_PRODUCTS = [
+  {
+    id: "pc-orion-4070",
+    name: "AT Orion RTX 4070 Super",
+    category: "Игровые ПК",
+    price: 18490,
+    oldPrice: 20990,
+    rating: 4.9,
+    stock: "В наличии",
+    specs: ["RTX 4070S", "i7-14700F", "32GB DDR5", "1TB NVMe"],
+    popular: 98
+  },
+  {
+    id: "pc-nebula-4060",
+    name: "AT Nebula RTX 4060",
+    category: "Игровые ПК",
+    price: 11990,
+    oldPrice: 13290,
+    rating: 4.8,
+    stock: "В наличии",
+    specs: ["RTX 4060", "Ryzen 5", "16GB DDR5", "1TB SSD"],
+    popular: 93
+  },
+  {
+    id: "pc-apex-4090",
+    name: "AT Apex RTX 4090 Studio",
+    category: "Готовые сборки",
+    price: 42990,
+    oldPrice: 45990,
+    rating: 5,
+    stock: "Под заказ",
+    specs: ["RTX 4090", "i9-14900K", "64GB DDR5", "2TB NVMe"],
+    popular: 88
+  },
+  {
+    id: "pc-office-slim",
+    name: "AT Office Slim Pro",
+    category: "Готовые сборки",
+    price: 5290,
+    oldPrice: null,
+    rating: 4.7,
+    stock: "В наличии",
+    specs: ["Core i5", "16GB RAM", "512GB SSD", "Wi-Fi"],
+    popular: 76
+  },
+  {
+    id: "laptop-zen-14",
+    name: "ZenBook Air 14 OLED",
+    category: "Ноутбуки",
+    price: 9990,
+    oldPrice: 11290,
+    rating: 4.8,
+    stock: "В наличии",
+    specs: ["14 OLED", "Core Ultra 7", "16GB", "1TB SSD"],
+    popular: 91
+  },
+  {
+    id: "laptop-gamer-16",
+    name: "Predator 16 RTX 4070",
+    category: "Ноутбуки",
+    price: 19990,
+    oldPrice: 21990,
+    rating: 4.9,
+    stock: "В наличии",
+    specs: ["16 240Hz", "RTX 4070", "32GB", "1TB SSD"],
+    popular: 96
+  },
+  {
+    id: "laptop-study-15",
+    name: "IdeaWork 15 Student",
+    category: "Ноутбуки",
+    price: 5290,
+    oldPrice: 5890,
+    rating: 4.6,
+    stock: "В наличии",
+    specs: ["15.6 FHD", "Ryzen 5", "16GB", "512GB SSD"],
+    popular: 79
+  },
+  {
+    id: "monitor-27-180",
+    name: "NovaView 27 180Hz",
+    category: "Мониторы",
+    price: 2590,
+    oldPrice: 2990,
+    rating: 4.8,
+    stock: "В наличии",
+    specs: ["27 IPS", "180Hz", "1ms", "QHD"],
+    popular: 87
+  },
+  {
+    id: "monitor-32-4k",
+    name: "CreatorView 32 4K",
+    category: "Мониторы",
+    price: 5190,
+    oldPrice: null,
+    rating: 4.7,
+    stock: "В наличии",
+    specs: ["32 IPS", "4K", "HDR", "USB-C"],
+    popular: 74
+  },
+  {
+    id: "gpu-rtx-4070s",
+    name: "GeForce RTX 4070 Super 12GB",
+    category: "Видеокарты",
+    price: 9190,
+    oldPrice: 9790,
+    rating: 4.9,
+    stock: "В наличии",
+    specs: ["12GB GDDR6X", "DLSS 3", "3 Fans", "PCIe 4.0"],
+    popular: 95
+  },
+  {
+    id: "gpu-rx-7800",
+    name: "Radeon RX 7800 XT 16GB",
+    category: "Видеокарты",
+    price: 7490,
+    oldPrice: 7990,
+    rating: 4.8,
+    stock: "В наличии",
+    specs: ["16GB GDDR6", "Ray Tracing", "Triple Fan", "HDMI 2.1"],
+    popular: 86
+  },
+  {
+    id: "cpu-i7-14700",
+    name: "Intel Core i7-14700F",
+    category: "Процессоры",
+    price: 4290,
+    oldPrice: null,
+    rating: 4.8,
+    stock: "В наличии",
+    specs: ["20 ядер", "28 потоков", "5.4GHz", "LGA1700"],
+    popular: 82
+  },
+  {
+    id: "cpu-r7-7800x3d",
+    name: "AMD Ryzen 7 7800X3D",
+    category: "Процессоры",
+    price: 4990,
+    oldPrice: 5290,
+    rating: 5,
+    stock: "В наличии",
+    specs: ["8 ядер", "3D V-Cache", "AM5", "120W"],
+    popular: 92
+  },
+  {
+    id: "mb-b650",
+    name: "B650 Aorus Elite AX",
+    category: "Материнские платы",
+    price: 2790,
+    oldPrice: null,
+    rating: 4.7,
+    stock: "В наличии",
+    specs: ["AM5", "DDR5", "Wi-Fi 6E", "PCIe 4.0"],
+    popular: 69
+  },
+  {
+    id: "ram-ddr5-32",
+    name: "Kingston Fury 32GB DDR5",
+    category: "Комплектующие",
+    price: 1390,
+    oldPrice: 1590,
+    rating: 4.8,
+    stock: "В наличии",
+    specs: ["32GB", "6000MHz", "CL36", "RGB"],
+    popular: 84
+  },
+  {
+    id: "ssd-2tb",
+    name: "Samsung 990 Pro 2TB",
+    category: "Комплектующие",
+    price: 2190,
+    oldPrice: 2390,
+    rating: 4.9,
+    stock: "В наличии",
+    specs: ["2TB", "NVMe", "7450MB/s", "PCIe 4.0"],
+    popular: 89
+  },
+  {
+    id: "keyboard-alloy",
+    name: "Alloy Pro Mechanical",
+    category: "Клавиатуры и мыши",
+    price: 890,
+    oldPrice: 1090,
+    rating: 4.7,
+    stock: "В наличии",
+    specs: ["Mechanical", "Hot-swap", "RGB", "USB-C"],
+    popular: 73
+  },
+  {
+    id: "mouse-pulse",
+    name: "Pulse X Wireless",
+    category: "Клавиатуры и мыши",
+    price: 690,
+    oldPrice: null,
+    rating: 4.8,
+    stock: "В наличии",
+    specs: ["26K DPI", "Wireless", "58g", "USB-C"],
+    popular: 78
+  },
+  {
+    id: "headset-studio",
+    name: "StudioSound Wireless",
+    category: "Аксессуары",
+    price: 1190,
+    oldPrice: 1390,
+    rating: 4.6,
+    stock: "В наличии",
+    specs: ["2.4GHz", "Mic", "50mm", "30h"],
+    popular: 67
+  },
+  {
+    id: "chair-ergo",
+    name: "Ergo Gaming Chair",
+    category: "Аксессуары",
+    price: 2490,
+    oldPrice: 2790,
+    rating: 4.7,
+    stock: "Под заказ",
+    specs: ["Steel frame", "4D arms", "Lumbar", "150kg"],
+    popular: 62
+  }
+];

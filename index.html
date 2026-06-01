@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080A0F" />
+
+  <title>ATELIER TECH — Премиальный магазин компьютеров и комплектующих</title>
+  <meta name="description" content="ATELIER TECH — premium tech store: игровые ПК, ноутбуки, мониторы, видеокарты, процессоры, аксессуары и сборки под заказ." />
+  <meta name="keywords" content="компьютеры, игровые ПК, ноутбуки, видеокарты, процессоры, мониторы, комплектующие, сборка ПК" />
+  <meta name="author" content="ATELIER TECH" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ATELIER TECH — Премиальный магазин компьютеров" />
+  <meta property="og:description" content="Компьютеры, ноутбуки и комплектующие для игр, работы и бизнеса." />
+  <meta property="og:locale" content="ru_RU" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23080A0F'/%3E%3Cpath d='M8 21h16M10 10h12v8H10z' stroke='%237EE7FF' stroke-width='1.8' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Josefin+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-mark">ATELIER TECH</div>
+    <div class="loader-bar"></div>
+    <div class="loader-count" id="loaderCount">LOADING · 0%</div>
+  </div>
+
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+  <nav class="site-nav" id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="brand magnetic" aria-label="ATELIER TECH">
+        <span class="brand-mark">AT</span>
+        <span>ATELIER TECH</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#showcase">Витрина</a></li>
+        <li><a href="#deals">Акции</a></li>
+        <li><a href="#catalog">Каталог</a></li>
+        <li><a href="#builder">Сборка ПК</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-button magnetic" id="cartOpen" type="button" aria-label="Открыть корзину">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h16l-2 9H8L5 3H2" /><circle cx="9" cy="20" r="1.5" /><circle cx="18" cy="20" r="1.5" /></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="burger" id="burger" type="button" aria-label="Меню">
+          <svg viewBox="0 0 28 20" aria-hidden="true"><path d="M1 2h26M1 10h18M1 18h26" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#showcase">Витрина</a>
+      <a href="#deals">Акции</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#builder">Сборка ПК</a>
+      <a href="#contact">Контакты</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="hero" class="hero section-gradient">
+      <div class="hero-grid page-shell">
+        <div class="hero-copy">
+          <div class="eyebrow" data-hero-fade>Premium tech store · доставка · гарантия</div>
+          <h1 class="display hero-title" id="heroTitle">
+            <span data-hero-line>Игровые ПК,</span>
+            <span data-hero-line class="accent-text">ноутбуки</span>
+            <span data-hero-line>и комплектующие.</span>
+          </h1>
+          <p data-hero-fade>
+            Подбираем технику для игр, работы, учебы и бизнеса. Готовые сборки, мощные видеокарты, мониторы, периферия и индивидуальная сборка ПК под заказ.
+          </p>
+          <div class="hero-actions" data-hero-fade>
+            <a class="btn-primary magnetic" href="#catalog">Смотреть каталог</a>
+            <a class="btn-ghost magnetic" href="#builder">Собрать ПК</a>
+            <a class="btn-ghost magnetic" href="#deals">Акции</a>
+          </div>
+        </div>
+
+        <div class="hero-stage" id="heroStage" aria-label="Витрина техники">
+          <div class="device-orbit"></div>
+          <div class="desktop-rig tech-visual">
+            <div class="case-glass"></div>
+            <div class="case-fan fan-a"></div>
+            <div class="case-fan fan-b"></div>
+            <div class="gpu-line"></div>
+          </div>
+          <div class="laptop-visual tech-visual">
+            <div class="laptop-screen"></div>
+            <div class="laptop-base"></div>
+          </div>
+          <div class="floating-chip chip-a">RTX</div>
+          <div class="floating-chip chip-b">DDR5</div>
+          <div class="floating-chip chip-c">4K</div>
+        </div>
+      </div>
+
+      <div class="hero-stats page-shell" data-hero-fade>
+        <div><span>120+</span><p>товаров в наличии</p></div>
+        <div><span>24 ч</span><p>резерв заказа</p></div>
+        <div><span>3 года</span><p>гарантия на сборки</p></div>
+        <div><span>0%</span><p>первичная консультация</p></div>
+      </div>
+    </section>
+
+    <section class="marquee-section" aria-label="Преимущества">
+      <div class="marquee">
+        <span>GAMING PC</span><span>NOTEBOOKS</span><span>GPU</span><span>MONITORS</span><span>CUSTOM BUILDS</span><span>WARRANTY</span>
+        <span>GAMING PC</span><span>NOTEBOOKS</span><span>GPU</span><span>MONITORS</span><span>CUSTOM BUILDS</span><span>WARRANTY</span>
+      </div>
+    </section>
+
+    <section id="showcase" class="section page-shell showcase-section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" data-reveal>· 01 / Витрина</div>
+          <h2 class="display section-title" data-reveal>Сетап недели.</h2>
+        </div>
+        <p data-reveal>Готовая подборка для игр, стрима и работы: мощный ПК, быстрый монитор и точная периферия.</p>
+      </div>
+      <div class="showcase-grid">
+        <article class="showcase-main" data-reveal>
+          <img src="https://images.unsplash.com/photo-1593640495253-23196b27a87f?auto=format&fit=crop&w=1400&q=80" alt="Игровой компьютерный сетап" loading="lazy" />
+          <div class="showcase-overlay">
+            <div class="eyebrow">Ready to play</div>
+            <h3>Игровой комплект без лишних компромиссов</h3>
+            <p>ПК с RTX-графикой, монитор 180Hz, механическая клавиатура и беспроводная мышь.</p>
+            <a href="#catalog" class="btn-primary magnetic">Смотреть товары</a>
+          </div>
+        </article>
+        <div class="showcase-side">
+          <article class="mini-deal" data-reveal>
+            <span>01</span>
+            <h3>Для игр</h3>
+            <p>Высокий FPS, тихое охлаждение, быстрый SSD.</p>
+          </article>
+          <article class="mini-deal" data-reveal>
+            <span>02</span>
+            <h3>Для работы</h3>
+            <p>Ноутбуки, мониторы 4K и надёжная периферия.</p>
+          </article>
+          <article class="mini-deal" data-reveal>
+            <span>03</span>
+            <h3>Для апгрейда</h3>
+            <p>Видеокарты, процессоры, память и накопители.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="deals" class="section page-shell">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" data-reveal>· 02 / Акции</div>
+          <h2 class="display section-title" data-reveal>Предложения недели.</h2>
+        </div>
+      </div>
+      <div class="promo-grid">
+        <article class="promo-card promo-wide" data-reveal>
+          <div class="eyebrow">Gaming upgrade</div>
+          <h3>Скидки на игровые ПК до 15%</h3>
+          <p>Готовые сборки с RTX-графикой, тихим охлаждением и проверкой стабильности.</p>
+          <a href="#catalog" class="inline-link" data-filter-link="Игровые ПК">Выбрать сборку</a>
+        </article>
+        <article class="promo-card" data-reveal>
+          <div class="eyebrow">Work & study</div>
+          <h3>Ноутбуки для работы и учебы</h3>
+          <p>Легкие модели, автономность и быстрые SSD.</p>
+          <a href="#catalog" class="inline-link" data-filter-link="Ноутбуки">Смотреть</a>
+        </article>
+        <article class="promo-card" data-reveal>
+          <div class="eyebrow">Custom build</div>
+          <h3>Сборка ПК под заказ</h3>
+          <p>Подбор компонентов под бюджет, игры, монтаж или офис.</p>
+          <a href="#contact" class="inline-link">Получить консультацию</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="catalog" class="section page-shell">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" data-reveal>· 03 / Каталог</div>
+          <h2 class="display section-title" data-reveal>Популярные товары.</h2>
+        </div>
+        <p data-reveal>Демо-каталог с поиском, фильтрами, сортировкой и рабочей корзиной.</p>
+      </div>
+
+      <div class="catalog-toolbar glass-panel" data-reveal>
+        <label class="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m16.5 16.5 4 4" /></svg>
+          <input id="searchInput" type="search" placeholder="Поиск по товарам" autocomplete="off" />
+        </label>
+        <select id="sortSelect" aria-label="Сортировка">
+          <option value="popular">Сначала популярные</option>
+          <option value="price-asc">Цена по возрастанию</option>
+          <option value="price-desc">Цена по убыванию</option>
+          <option value="rating">По рейтингу</option>
+        </select>
+      </div>
+
+      <div class="filter-row" id="filterRow" aria-label="Фильтр по категориям"></div>
+      <div class="catalog-meta" id="catalogMeta"></div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section id="builder" class="section page-shell">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" data-reveal>· 04 / Сборка ПК</div>
+          <h2 class="display section-title" data-reveal>От задачи до готового компьютера.</h2>
+        </div>
+      </div>
+      <div class="timeline-grid">
+        <article class="step-card" data-reveal><span>01</span><h3>Бриф</h3><p>Фиксируем бюджет, игры, рабочие программы, монитор и требования к тишине.</p></article>
+        <article class="step-card" data-reveal><span>02</span><h3>Подбор</h3><p>Собираем конфигурацию без лишних переплат и проверяем совместимость компонентов.</p></article>
+        <article class="step-card" data-reveal><span>03</span><h3>Сборка</h3><p>Аккуратный кабель-менеджмент, установка системы, драйверов и стресс-тест.</p></article>
+        <article class="step-card" data-reveal><span>04</span><h3>Передача</h3><p>Выдаём готовый ПК, документы, гарантию и рекомендации по эксплуатации.</p></article>
+      </div>
+    </section>
+
+    <section id="contact" class="section page-shell contact-section">
+      <div class="contact-copy">
+        <div class="eyebrow" data-reveal>· 05 / Оформление заказа</div>
+        <h2 class="display section-title" data-reveal>Оставьте заявку.</h2>
+        <p data-reveal>После оформления заказ сохранится в браузере, появится уведомление, корзина очистится, а данные заказа будут выведены в console.log.</p>
+        <div class="contact-lines" data-reveal>
+          <a href="tel:+992900000000">+992 (90) 000-00-00</a>
+          <a href="mailto:hello@atelier.tech">hello@atelier.tech</a>
+          <span>Доставка и самовывоз по согласованию</span>
+        </div>
+      </div>
+
+      <form id="orderForm" class="order-form glass-panel" novalidate data-reveal>
+        <label>Имя<input type="text" name="name" required autocomplete="name" /></label>
+        <label>Телефон<input type="tel" name="phone" required autocomplete="tel" /></label>
+        <label>Адрес<input type="text" name="address" autocomplete="street-address" /></label>
+        <label>Комментарий<textarea name="comment" rows="4" placeholder="Например: нужна консультация по сборке"></textarea></label>
+        <button class="btn-primary magnetic" type="submit">Оформить заказ</button>
+        <div id="orderMessage" class="form-message" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="page-shell brand-story">
+      <div class="brand-story-copy">
+        <div class="eyebrow">О бренде</div>
+        <h2 class="display">ATELIER TECH — магазин техники без хаоса.</h2>
+        <p>Подбираем ПК, ноутбуки и комплектующие под реальные задачи: игры, монтаж, офис, учёбу или апгрейд. Объясняем простым языком и не навязываем лишнее.</p>
+      </div>
+      <div class="brand-story-stats">
+        <div><span>20+</span><p>демо-товаров в каталоге</p></div>
+        <div><span>4</span><p>сценария подбора техники</p></div>
+        <div><span>24/7</span><p>корзина сохраняется в браузере</p></div>
+      </div>
+    </section>
+
+    <section class="page-shell bottom-ad">
+      <div class="bottom-ad-copy">
+        <div class="eyebrow">Weekend deal</div>
+        <h2 class="display">Апгрейд без ожидания.</h2>
+        <p>Видеокарты, SSD и мониторы в наличии. Подберём комплектующие под ваш ПК и поможем оформить заказ за пару минут.</p>
+        <a href="#catalog" class="btn-primary magnetic">Перейти в каталог</a>
+      </div>
+      <img src="https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=1200&q=80" alt="Комплектующие для компьютера" loading="lazy" />
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-grid">
+      <div>
+        <div class="footer-brand">ATELIER TECH</div>
+        <p>Premium tech store для компьютеров, ноутбуков, комплектующих и сборок под заказ.</p>
+      </div>
+      <div>
+        <h3>Навигация</h3>
+        <a href="#catalog">Каталог</a>
+        <a href="#builder">Сборка ПК</a>
+        <a href="#contact">Оформление заказа</a>
+      </div>
+      <div>
+        <h3>Контакты</h3>
+        <a href="tel:+992900000000">+992 (90) 000-00-00</a>
+        <a href="mailto:hello@atelier.tech">hello@atelier.tech</a>
+        <a href="https://t.me/atelier_tech" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </div>
+    <div class="page-shell footer-bottom">© <span id="year">2026</span> ATELIER TECH · все права защищены</div>
+  </footer>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+    <div class="cart-panel" role="dialog" aria-modal="true" aria-label="Корзина">
+      <div class="cart-head">
+        <div>
+          <div class="eyebrow">Корзина</div>
+          <h2>Ваш заказ</h2>
+        </div>
+        <button class="icon-button" id="cartClose" type="button" aria-label="Закрыть корзину">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-summary">
+        <div><span>Итого</span><strong id="cartTotal">0 c.</strong></div>
+        <a href="#contact" class="btn-primary cart-checkout" id="checkoutLink">Оформить заказ</a>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>
